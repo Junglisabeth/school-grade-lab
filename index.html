@@ -5,29 +5,167 @@
 <title>School Grade Lab | 중학교 성취도 분석</title>
 <style>
 :root{font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif;color:#14253d;background:#f4f7fb}*{box-sizing:border-box}body{margin:0}header{background:linear-gradient(115deg,#0d284b,#175b83);color:white;padding:34px max(20px,calc((100vw - 1080px)/2)) 40px}header .tag{font-size:12px;letter-spacing:2px;color:#a8d9f9}header h1{margin:10px 0 8px;font-size:clamp(27px,4vw,40px)}header p{opacity:.82;line-height:1.65;margin:0}.container{max-width:1120px;margin:-20px auto 60px;padding:0 18px}.panel{background:white;border:1px solid #e4ebf3;border-radius:17px;padding:22px;margin-bottom:17px;box-shadow:0 7px 30px rgba(20,45,80,.055)}.panel h2{font-size:19px;margin:0 0 16px}.controls{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}.field label{display:block;font-size:13px;color:#63738a;font-weight:700;margin:0 0 7px}select,input{width:100%;background:white;border:1px solid #ced9e6;border-radius:9px;padding:12px;font-size:15px;color:#122640}select:focus,input:focus{outline:2px solid #51a2db;outline-offset:1px}select:disabled{background:#f4f6f9;color:#9ba8b8}.hint{margin:15px 0 0;color:#66778b;font-size:13px;line-height:1.6}.scores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.score{border:1px solid #e0e8f0;background:#fcfdff;border-radius:13px;padding:14px}.score .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}.score .name{font-size:16px;font-weight:750}.score .avg{color:#718299;font-size:12px}.score input{background:#fff8dd;border-color:#ead598;font-weight:750}.score .sub{font-size:12px;color:#738296;margin-top:9px}.score .result{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;gap:7px}.score .grade{font-size:20px;font-weight:800;color:#105b9d}.score .na{font-size:13px;color:#8a6970}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.metric{padding:16px;border-radius:12px;background:#f1f6fb}.metric small{display:block;color:#718199;margin-bottom:8px}.metric strong{font-size:23px}.bar{display:flex;height:15px;border-radius:100px;overflow:hidden;background:#e4eaf2;margin:13px 0}.bar span{height:100%}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#617188}.legend b{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}.actions{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap}button{background:#115b9f;color:white;border:0;padding:11px 16px;border-radius:9px;font-size:14px;font-weight:700;cursor:pointer}button.secondary{background:#e9f0f8;color:#235279}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid #e5ebf1;padding:11px 8px;text-align:center}th{background:#f2f6fb;color:#617289;font-size:12px}td:first-child,th:first-child{text-align:left;font-weight:700}.scroll{overflow:auto}.empty{color:#8190a1;font-size:14px}.foot{font-size:13px;line-height:1.75;color:#67788e}.pill{background:#e5f2fa;color:#12648e;padding:4px 8px;border-radius:7px;font-size:11px;font-weight:700}@media(max-width:760px){.controls{grid-template-columns:1fr 1fr}.controls .field:first-child{grid-column:1/-1}.scores{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{grid-template-columns:1fr 1fr}}@media(max-width:440px){.scores{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.panel{padding:16px}header{padding-top:27px;padding-bottom:36px}}
+
+
+.controls{grid-template-columns:1fr 1.6fr 1fr 1fr}.notice{background:#fff8e5;border:1px solid #f0d999;border-radius:10px;padding:12px 14px;color:#745317;line-height:1.6;font-size:13px;margin:12px 0}.import-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.small{font-size:12px;color:#718199}.muted{color:#718199}.school-head{font-weight:700;color:#144b73}.control-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.file-label{display:inline-flex;align-items:center;gap:8px;background:#e9f0f8;color:#235279;border-radius:9px;padding:11px 16px;cursor:pointer;font-weight:700;font-size:14px}.file-label input{display:none}.file-label:focus-within{outline:2px solid #51a2db}.resultnote{margin-top:12px;font-size:13px;color:#66788e;line-height:1.7}.data-table td{font-variant-numeric:tabular-nums}@media(max-width:760px){.controls{grid-template-columns:1fr 1fr}.controls .field:first-child{grid-column:auto}.import-grid{grid-template-columns:1fr}}@media(max-width:440px){.controls{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><div class="tag">SCHOOL GRADE LAB · PREVIEW 1.0</div><h1>우리 학교, 내 점수는 어디쯤?</h1><p>학교 공시 성취도 분포를 기반으로 과목별 상대적 위치를 추정하고<br>고등학교 5등급 체계에 참고용으로 대입합니다.</p></header>
+<header><div class="tag">SCHOOL GRADE LAB · v1.2</div><h1>우리 학교, 내 점수는 어디쯤?</h1><p>학교별 공시 성취도 자료로<br>과목별 추정 상위 비율과 고교 5등급 참고값을 살펴보세요.</p></header>
 <main class="container">
-<section class="panel"><h2>01 · 학교 선택</h2><div class="controls"><div class="field"><label for="school">학교</label><select id="school"><option value="samcheon">대전삼천중학교</option><option value="munjeong">대전문정중학교</option></select></div><div class="field"><label for="year">학년도 / 학년</label><select id="year"><option>2026학년도 · 2학년</option></select></div><div class="field"><label for="semester">학기</label><select id="semester"><option>1학기</option></select></div></div><p class="hint">출처: 사용자가 제공한 학교알리미 공시 화면 · 2026년 2학년 1학기. 현재 버전은 두 학교 자료를 내장했으며 실시간 학교알리미 연동은 지원하지 않습니다.</p></section>
-<section class="panel"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h2>02 · 본인 점수 입력</h2><span class="pill">노란색 입력칸</span></div><div class="scores" id="scores"></div><div class="actions"><button id="reset" class="secondary">점수 초기화</button><button id="example" class="secondary">예시 점수 입력</button></div></section>
-<section class="panel"><h2>03 · 참고 환산 결과</h2><div class="metrics"><div class="metric"><small>입력한 일반 교과</small><strong id="count">0과목</strong></div><div class="metric"><small>참고 5등급 평균</small><strong id="gradeAvg">—</strong></div><div class="metric"><small>추정 상위 비율 평균</small><strong id="topAvg">—</strong></div></div><p class="hint">과목별 참고값을 산술평균한 수치입니다. 종합 석차 또는 공식 내신 등급이 아닙니다. 예체능 3단계 성취도 과목은 요약에서 제외합니다.</p><div class="scroll" style="margin-top:18px"><table><thead><tr><th>과목</th><th>본인 점수</th><th>학교 평균</th><th>A 비율</th><th>추정 상위 %</th><th>고교 5등급 참고</th></tr></thead><tbody id="results"></tbody></table></div><div class="actions"><button id="export">결과 CSV 저장</button></div></section>
-<section class="panel"><h2>성취도 분포 살펴보기</h2><div class="field" style="max-width:320px"><label for="subject">과목 선택</label><select id="subject"></select></div><div class="bar" id="bar"></div><div class="legend" id="legend"></div><p id="distnote" class="hint"></p></section>
-<section class="panel"><h2>계산 방식 및 유의사항</h2><div class="foot">일반 과목은 A(90~100점), B(80~90점 미만), C(70~80점 미만), D(60~70점 미만), E(60점 미만) 구간 내부에 학생들이 균등하게 분포한다고 <b>가정</b>해 추정 상위 비율을 계산합니다. 학교 공시의 성취도 비율은 반올림 오차를 보정합니다. 고교 5등급은 누적 상위 10%·34%·66%·90% 경계값을 사용합니다.<br><br><b>중요:</b> 실제 점수 분포, 과목별 동점자, 학생별 성적 상관관계를 알 수 없어 추정 결과는 정확한 백분위나 고교 내신 등급이 아닙니다. 특히 경계 근처에서는 결과가 크게 달라질 수 있습니다. 체육·음악·미술은 A~C의 3단계 성취도 체계이므로 원점수 기반 환산 대상에서 제외하고 분포만 보여줍니다. 본인 점수는 브라우저 안에서만 처리되며 서버로 전송하지 않습니다.</div></section>
+<section class="panel"><h2>01 · 지역·학교 선택</h2><div class="controls">
+<div class="field"><label for="district">지역</label><select id="district"><option value="서구">대전 서구</option><option value="유성구">대전 유성구</option><option value="강남구">서울 강남구</option></select></div>
+<div class="field"><label for="school">학교</label><select id="school"></select></div>
+<div class="field"><label for="gradeYear">학년도·학년</label><select id="gradeYear"><option value="2026-2">2026학년도 · 2학년</option></select></div>
+<div class="field"><label for="semester">학기</label><select id="semester"><option value="1">1학기</option></select></div></div>
+<p id="schoolStatus" class="hint" role="status"></p><div class="notice">공시 원자료를 확보한 학교만 점수 분석이 가능합니다. GitHub에 게시된 성취도 CSV를 웹사이트 접속 시 자동으로 불러옵니다. 추가 학교는 아래 CSV 파일로 시험 등록할 수 있습니다. <b>학교알리미 실시간 자동 연동은 아직 지원하지 않습니다.</b></div>
+<div class="import-grid"><div class="field"><label for="totalStudents">해당 학년 학생 수 (선택 입력)</label><input id="totalStudents" type="number" min="1" max="5000" step="1" placeholder="예: 380 (모르면 공란)"><p class="small">미공개 또는 미확인 시 비워 두세요. 학생 수는 참고 인원 계산에만 반영합니다.</p></div><div class="field"><label>학교별 공시자료 추가</label><div class="control-actions"><label class="file-label">CSV 파일 불러오기<input type="file" id="importCSV" accept=".csv,text/csv"></label><button class="secondary" id="sampleCSV">CSV 양식 다운로드</button></div><p id="importStatus" class="small" role="status">CSV에는 지역·학교·연도·학년·학기·과목·평균·A~E 비율을 입력합니다.</p></div></div>
+</section>
+<section class="panel"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h2>02 · 과목별 본인 점수 입력</h2><span class="pill">노란색 입력칸</span></div><div class="scores" id="scores"></div><div class="actions"><button id="reset" class="secondary">점수 초기화</button><button id="example" class="secondary">예시 점수 입력</button></div></section>
+<section class="panel"><h2>03 · 참고 환산 결과</h2><div class="metrics"><div class="metric"><small>입력한 일반 교과</small><strong id="count">0과목</strong></div><div class="metric"><small>과목별 참고 5등급 평균</small><strong id="gradeAvg">—</strong></div><div class="metric"><small>추정 상위 비율 평균</small><strong id="topAvg">—</strong></div></div>
+<p class="hint">과목별 추정값을 산술평균한 것으로, **종합 백분위나 전교 석차가 아닙니다.** 학년 학생 수를 입력하면 과목별 참고 인원 규모를 표시하지만, 실제 석차는 산출하지 않습니다.</p>
+<div class="scroll" style="margin-top:18px"><table><thead><tr><th>과목</th><th>본인 점수</th><th>학교 평균</th><th>A 비율</th><th>추정 상위 %</th><th>참고 인원</th><th>고교 5등급 참고</th></tr></thead><tbody id="results"></tbody></table></div><div class="actions"><button id="export">결과 CSV 저장</button></div><p class="resultnote">※ 참고 인원은 추정 상위 비율 × 입력 학생 수를 반올림한 값이며, 실제 앞선 학생 수 또는 등수가 아닙니다.</p></section>
+<section class="panel"><h2>04 · 과목별 성취도 분포</h2><div class="field" style="max-width:320px"><label for="subject">과목 선택</label><select id="subject"></select></div><div class="bar" id="bar"></div><div class="legend" id="legend"></div><p id="distnote" class="hint"></p></section>
+<section class="panel"><h2>데이터 출처 및 추정의 한계</h2><div class="foot">공식 자료 확인: <a href="https://www.schoolinfo.go.kr/" target="_blank" rel="noopener">학교알리미</a> · 공시항목 「교과별 학업성취 사항」. 공개 데이터는 사용자가 제공한 2026학년도 2학년 1학기 공시 화면을 수기로 전사한 자료입니다. 원본과 재확인 후 활용하세요. 학교알리미와 무관한 독립 참고 서비스입니다.<br><br>일반 과목은 <b>A=90~100, B=80~90 미만, C=70~80 미만, D=60~70 미만, E=60 미만</b> 구간 내부에 점수가 균등 분포한다고 가정합니다. 실제 학교의 성취도 분할점수 방식이 다르면 이 계산은 적절하지 않습니다. 고교 5등급 누적 비율 10%·34%·66%·90%에 대응하는 참고값일 뿐, 실제 고교 내신 등급을 예측하거나 보장하지 않습니다. 예체능 3단계 성취도 과목은 환산에서 제외합니다.<br><br><b>개인정보:</b> 점수 입력과 사용자가 수동 등록한 CSV는 브라우저에서만 처리하며 서버로 전송하지 않습니다. 웹에 게시한 학교 공시 CSV는 공개적으로 내려받아 이용하며, 새로고침하면 입력 점수는 사라집니다. 단, GitHub Pages 운영 제공자의 일반적인 접속 기록은 별개입니다.</div></section>
 </main>
 <script>
-const schools={
+const builtInSchools={
  samcheon:{name:'대전삼천중학교',rows:[['국어',79.2,31.3,28.6,18,11.5,10.5],['역사',81.1,47.4,15.3,13.3,7.3,16.8],['도덕',79.5,30.3,27.1,17.3,14.8,10.5],['수학',81.2,45.6,22.3,11.3,7,13.8],['과학',73.3,34.1,17,11,11.5,26.3],['기술·가정',80.7,33.1,24.8,19.3,14,8.8],['체육',82.9,65.7,33.8,0.5,0,0],['음악',80.2,55.9,37.6,6.5,0,0],['미술',86.3,79.9,17.8,2.3,0,0],['영어',80.6,46.9,19.5,10.8,6.3,16.5],['한문',87.1,56,23.1,11,4,5.9],['생활 중국어',83.6,50.8,19.8,10.3,5.6,13.5]]},
  munjeong:{name:'대전문정중학교',rows:[['국어',85.8,54.4,22.1,10.3,6.8,6.5],['역사',77.9,43.6,16.3,9.5,7.3,23.3],['도덕',83.8,42.6,26.8,17,8,5.5],['수학',76.8,33.3,24.1,14.3,10.8,17.5],['과학',79.7,44.6,18.8,11.3,7.5,17.8],['기술·가정',80.8,42.4,21.3,15,8.8,12.5],['체육',73.5,39.6,41.4,19,0,0],['음악',75.9,45.6,38.6,15.8,0,0],['미술',88.3,89.2,9.8,1,0,0],['영어',87.2,64.2,16.5,6.5,4.3,8.5],['생활 중국어',85.8,54.6,19.3,13.3,8.5,4.3]]}
 };
-const $=id=>document.getElementById(id), arts=new Set(['체육','음악','미술']), colors=['#3188cb','#5db4a5','#e5c264','#e7966d','#c5798b'];let values={};
-function percent(score,row){let parts=row.slice(2),sum=parts.reduce((a,b)=>a+b,0);if(!sum)return null;let above=0;if(score>=90)above=parts[0]*(100-score)/10;else if(score>=80)above=parts[0]+parts[1]*(90-score)/10;else if(score>=70)above=parts[0]+parts[1]+parts[2]*(80-score)/10;else if(score>=60)above=parts[0]+parts[1]+parts[2]+parts[3]*(70-score)/10;else above=parts[0]+parts[1]+parts[2]+parts[3]+parts[4]*(60-score)/60;return Math.max(0,Math.min(100,100*above/sum));}
+
+const $ = id => document.getElementById(id);
+const arts=new Set(['체육','음악','미술']);
+const colors=['#3188cb','#5db4a5','#e5c264','#e7966d','#c5798b'];
+const schoolRecords={
+  samcheon:{...builtInSchools.samcheon,district:'서구',year:2026,grade:2,semester:1,students:null,source:'사용자 제공 학교알리미 공시 화면'},
+  munjeong:{...builtInSchools.munjeong,district:'서구',year:2026,grade:2,semester:1,students:null,source:'사용자 제공 학교알리미 공시 화면'}
+};
+let values={};
+function norm(s){return String(s??'').trim()}
+function current(){return schoolRecords[$('school').value] || null}
+function isValidScore(raw){return raw!==undefined&&raw!==''&&Number.isFinite(Number(raw))&&Number(raw)>=0&&Number(raw)<=100}
+function percent(score,row){
+ const p=row.slice(2),sum=p.reduce((a,b)=>a+b,0);if(sum<=0)return null;
+ let above=score>=90?p[0]*(100-score)/10:
+ score>=80?p[0]+p[1]*(90-score)/10:
+ score>=70?p[0]+p[1]+p[2]*(80-score)/10:
+ score>=60?p[0]+p[1]+p[2]+p[3]*(70-score)/10:
+ p[0]+p[1]+p[2]+p[3]+p[4]*(60-score)/60;
+ return Math.max(0,Math.min(100,100*above/sum));
+}
 function level(p){return p<=10?1:p<=34?2:p<=66?3:p<=90?4:5}
-function currentRows(){return schools[$('school').value].rows}
-function draw(){values={};$('scores').innerHTML='';$('subject').innerHTML='';currentRows().forEach((row,i)=>{let [name,avg]=row,art=arts.has(name);let el=document.createElement('div');el.className='score';el.innerHTML=`<div class="top"><span class="name"></span><span class="avg">학교 평균 ${avg.toFixed(1)}</span></div><input type="number" min="0" max="100" step="0.1" placeholder="점수 입력" aria-label="${name} 본인 점수"><div class="sub">${art?'3단계 성취도 · 환산 제외':`A 비율 ${row[2].toFixed(1)}%`}</div><div class="result"><span class="sub">${art?'참고 환산 미제공':'예상 위치'}</span><span class="grade">—</span></div>`;el.querySelector('.name').textContent=name;const input=el.querySelector('input');input.addEventListener('input',()=>{values[name]=input.value;update()});$('scores').appendChild(el);let opt=document.createElement('option');opt.value=String(i);opt.textContent=name;$('subject').appendChild(opt)});$('subject').value='0';update();distribution()}
-function update(){let csv=[],count=0,grades=[],ps=[];$('results').innerHTML='';[...$('scores').children].forEach((el,i)=>{let row=currentRows()[i],name=row[0],text=values[name],valid=text!==undefined&&text!==''&&Number.isFinite(Number(text))&&Number(text)>=0&&Number(text)<=100,art=arts.has(name),p=valid&&!art?percent(Number(text),row):null,g=p===null?null:level(p),out=el.querySelector('.grade');out.className='grade'+(art?' na':'');out.textContent=valid?(art?'환산 제외':`상위 ${p.toFixed(1)}% · ${g}등급`):'—';if(p!==null){count++;grades.push(g);ps.push(p)}const tr=document.createElement('tr');const vals=[name,valid?Number(text):'—',row[1].toFixed(1),row[2].toFixed(1)+'%',p===null?'—':p.toFixed(1)+'%',g===null?(art?'3단계 · 제외':'—'):`${g}등급`];vals.forEach(v=>{let td=document.createElement('td');td.textContent=v;tr.appendChild(td)});$('results').appendChild(tr);csv.push(vals)});$('count').textContent=`${count}과목`;$('gradeAvg').textContent=count?(grades.reduce((a,b)=>a+b,0)/count).toFixed(2)+'등급':'—';$('topAvg').textContent=count?(ps.reduce((a,b)=>a+b,0)/count).toFixed(1)+'%':'—';$('export').onclick=()=>{let all=[['과목','본인 점수','학교 평균','A 비율','추정 상위 %','고교 5등급 참고'],...csv],blob=new Blob(['\ufeff'+all.map(a=>a.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=`${schools[$('school').value].name}_5등급참고환산.csv`;link.click();URL.revokeObjectURL(url)}}
-function distribution(){let row=currentRows()[Number($('subject').value)],sum=row.slice(2).reduce((a,b)=>a+b,0);$('bar').innerHTML='';$('legend').innerHTML='';row.slice(2).forEach((v,i)=>{let b=document.createElement('span');b.style.width=(100*v/sum)+'%';b.style.background=colors[i];$('bar').appendChild(b);if(v>0){let l=document.createElement('span');l.innerHTML=`<b style="background:${colors[i]}"></b>${'ABCDE'[i]}: ${v.toFixed(1)}%`;$('legend').appendChild(l)}});$('distnote').textContent=`${row[0]} · 학교 평균 ${row[1].toFixed(1)}점 · ${arts.has(row[0])?'3단계 성취도':'5단계 성취도'} · 공시 자료 기반`}
-$('school').addEventListener('change',draw);$('subject').addEventListener('change',distribution);$('reset').addEventListener('click',()=>{[...$('scores').querySelectorAll('input')].forEach(e=>e.value='');values={};update()});$('example').addEventListener('click',()=>{[...$('scores').querySelectorAll('input')].forEach((e,i)=>{let x=Math.min(100,Math.round(currentRows()[i][1]+(i%3)*5+6));e.value=String(x);values[currentRows()[i][0]]=String(x)});update()});draw();
+function populateSchools(preferred){
+ const dist=$('district').value, chosen=norm($('gradeYear').value).split('-').map(Number),semester=Number($('semester').value);
+ const records=Object.entries(schoolRecords).filter(([key,s])=>s.district===dist&&s.year===chosen[0]&&s.grade===chosen[1]&&s.semester===semester).sort((a,b)=>a[1].name.localeCompare(b[1].name,'ko'));
+ $('school').replaceChildren();
+ if(!records.length){let op=document.createElement('option');op.textContent='등록된 성적 자료 없음';op.value='';$('school').append(op);$('school').disabled=true;}
+ else{for(const [key,s] of records){const op=document.createElement('option');op.value=key;op.textContent=s.name;$('school').append(op)}$('school').disabled=false;$('school').value=records.some(([k])=>k===preferred)?preferred:records[0][0]}
+ draw();
+}
+function draw(){
+ values={};$('scores').replaceChildren();$('subject').replaceChildren();const s=current();
+ $('totalStudents').value=s?.students??'';
+ if(!s){$('schoolStatus').textContent='선택한 지역·연도·학기의 성적 자료가 없습니다. 학교알리미에서 공시자료를 확보한 뒤 CSV로 등록하세요.';update();distribution();return}
+ $('schoolStatus').textContent=`${s.name} · ${s.year}학년도 ${s.grade}학년 ${s.semester}학기 · ${s.rows.length}개 과목 · 출처: ${s.source}`;
+ for(const [i,row] of s.rows.entries()){
+  const [name,avg]=row,art=arts.has(name),el=document.createElement('div');el.className='score';
+  el.innerHTML='<div class="top"><span class="name"></span><span class="avg"></span></div><input type="number" min="0" max="100" step="0.1" placeholder="점수 입력"><div class="sub"></div><div class="result"><span class="sub"></span><span class="grade">—</span></div>';
+  el.querySelector('.name').textContent=name;el.querySelector('.avg').textContent=`학교 평균 ${avg.toFixed(1)}`;
+  el.querySelector('.sub').textContent=art?'3단계 성취도 · 환산 제외':`A 비율 ${row[2].toFixed(1)}%`;
+  el.querySelector('.result .sub').textContent=art?'참고 환산 미제공':'예상 위치';
+  const input=el.querySelector('input');input.setAttribute('aria-label',`${name} 본인 점수`);
+  input.addEventListener('input',()=>{values[name]=input.value;update()});$('scores').append(el);
+  const option=document.createElement('option');option.value=String(i);option.textContent=name;$('subject').append(option);
+ }
+ $('subject').value='0';update();distribution();
+}
+function update(){
+ const s=current();$('results').replaceChildren();let count=0,grades=[],ps=[],csv=[];
+ const nRaw=$('totalStudents').value;const n=(nRaw!==''&&Number.isInteger(Number(nRaw))&&Number(nRaw)>0&&Number(nRaw)<=5000)?Number(nRaw):null;
+ if(s){for(const [i,row] of s.rows.entries()){
+ const name=row[0],el=$('scores').children[i],raw=values[name],valid=isValidScore(raw),art=arts.has(name),p=valid&&!art?percent(Number(raw),row):null,g=p===null?null:level(p);
+ const out=el.querySelector('.grade');out.className='grade'+(art?' na':'');out.textContent=valid?(art?'환산 제외':`상위 ${p.toFixed(1)}% · ${g}등급`):'—';
+ if(p!==null){count++;ps.push(p);grades.push(g)}
+ const vals=[name,valid?Number(raw):'—',row[1].toFixed(1),row[2].toFixed(1)+'%',p===null?'—':p.toFixed(1)+'%',p===null||!n?'—':`약 ${Math.round(n*p/100)}명`,g===null?(art?'3단계 · 제외':'—'):`${g}등급`];
+ const tr=document.createElement('tr');for(const v of vals){const td=document.createElement('td');td.textContent=v;tr.append(td)}$('results').append(tr);csv.push(vals);
+ }}
+ $('count').textContent=`${count}과목`;$('gradeAvg').textContent=count?(grades.reduce((a,b)=>a+b,0)/count).toFixed(2)+'등급':'—';$('topAvg').textContent=count?(ps.reduce((a,b)=>a+b,0)/count).toFixed(1)+'%':'—';
+ $('export').disabled=!s;
+ $('export').onclick=()=>{if(!s)return;downloadCSV([['과목','본인 점수','학교 평균','A 비율','추정 상위 %','참고 인원','고교 5등급 참고'],...csv],`${s.name}_5등급참고환산.csv`)};
+}
+function distribution(){
+ const s=current();$('bar').replaceChildren();$('legend').replaceChildren();if(!s){$('distnote').textContent='학교별 자료를 불러오면 그래프가 표시됩니다.';return}
+ const row=s.rows[Number($('subject').value)||0];if(!row)return;let sum=row.slice(2).reduce((a,b)=>a+b,0);if(!sum)return;
+ row.slice(2).forEach((v,i)=>{const span=document.createElement('span');span.style.width=(100*v/sum)+'%';span.style.background=colors[i];$('bar').append(span);if(v>0){const leg=document.createElement('span'),b=document.createElement('b');b.style.background=colors[i];leg.append(b,document.createTextNode(`${'ABCDE'[i]}: ${v.toFixed(1)}%`));$('legend').append(leg)}});
+ $('distnote').textContent=`${row[0]} · 평균 ${row[1].toFixed(1)}점 · ${arts.has(row[0])?'3단계':'5단계'} 성취도 · 공시자료 기반`;
+}
+function encodeCSV(v){const t=String(v??'');return /[",\r\n]/.test(t)?'"'+t.replaceAll('"','""')+'"':t}
+function downloadCSV(rows,name){const blob=new Blob(['\ufeff'+rows.map(r=>r.map(encodeCSV).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+function parseCSV(text){
+ text=text.replace(/^\ufeff/,'');let rows=[],cells=[],cell='',quoted=false;
+ for(let i=0;i<text.length;i++){const ch=text[i];if(quoted){if(ch==='"'&&text[i+1]==='"'){cell+='"';i++}else if(ch==='"')quoted=false;else cell+=ch}
+ else if(ch==='"')quoted=true;else if(ch===','){cells.push(cell);cell=''}else if(ch==='\n'){cells.push(cell.replace(/\r$/,''));if(cells.some(x=>x.trim()))rows.push(cells);cells=[];cell=''}else cell+=ch}
+ if(quoted)throw new Error('CSV 따옴표가 닫히지 않았습니다.');cells.push(cell.replace(/\r$/,''));if(cells.some(x=>x.trim()))rows.push(cells);return rows;
+}
+function importData(csv){
+ const rows=parseCSV(csv),expected=['지역','학교','연도','학년','학기','과목','평균','A','B','C','D','E','학생수'];if(rows.length<2)throw new Error('CSV 데이터가 비어 있습니다.');
+ const headers=rows[0].map(norm);for(const h of expected.slice(0,12))if(!headers.includes(h))throw new Error(`CSV 열 ${h}가 없습니다. 양식을 확인하세요.`);
+ const pos=h=>headers.indexOf(h),newRecords={};let accepted=0;
+ for(const cells of rows.slice(1)){
+  const get=h=>norm(cells[pos(h)]),district=get('지역'),name=get('학교'),year=Number(get('연도')),grade=Number(get('학년')),semester=Number(get('학기')),subject=get('과목');
+  if(!name&&!subject)continue;if(!district)throw new Error(`${name}: 지역 정보가 없습니다.`);
+  if(!name||!subject||!Number.isInteger(year)||!Number.isInteger(grade)||!Number.isInteger(semester)||grade<1||grade>3||![1,2].includes(semester))throw new Error(`${name||'학교 미입력'}: 학교/연도/학년/학기/과목 확인 필요`);
+  const nums=['평균','A','B','C','D','E'].map(h=>get(h)===''?(h==='평균'?NaN:0):Number(get(h)));
+  if(nums.some(v=>!Number.isFinite(v)||v<0||v>100))throw new Error(`${name} ${subject}: 평균 또는 A~E 값이 유효하지 않습니다.`);
+  const [avg,...bands]=nums;if(avg>100||Math.abs(bands.reduce((a,b)=>a+b,0)-100)>1.5)throw new Error(`${name} ${subject}: 성취도 비율 합계가 100%에서 크게 벗어납니다.`);
+  const std=get('학생수'),students=std===''?null:Number(std);if(students!==null&&(!Number.isInteger(students)||students<1||students>5000))throw new Error(`${name}: 학생 수가 유효하지 않습니다.`);
+  const key=['csv',district,name,year,grade,semester].join('|');if(!newRecords[key])newRecords[key]={name,district,year,grade,semester,students,source:'사용자가 업로드한 CSV (공식 검증되지 않음)',rows:[]};
+  if(newRecords[key].rows.some(r=>r[0]===subject))throw new Error(`${name} ${subject}: 중복 과목`);
+  newRecords[key].rows.push([subject,avg,...bands]);accepted++;
+ }
+ if(!accepted)throw new Error('등록할 유효한 과목이 없습니다.');
+ // 기존에 내장된 동일 학교·학기 데이터는 CSV로 교체하여 중복 선택을 방지합니다.
+ for(const rec of Object.values(newRecords)){
+  for(const [oldKey,old] of Object.entries(schoolRecords)){
+   if(old.name===rec.name&&old.district===rec.district&&old.year===rec.year&&old.grade===rec.grade&&old.semester===rec.semester)delete schoolRecords[oldKey];
+  }
+  const label=rec.district==='강남구'?'서울 강남구':`대전 ${rec.district}`;
+  if(![...$('district').options].some(o=>o.value===rec.district)){
+    const op=document.createElement('option');op.value=rec.district;op.textContent=label;$('district').append(op);
+  }
+ }
+ Object.assign(schoolRecords,newRecords);
+ const first=Object.keys(newRecords)[0];$('district').value=newRecords[first].district;
+ const optionKey=`${newRecords[first].year}-${newRecords[first].grade}`;
+ if(![...$('gradeYear').options].some(o=>o.value===optionKey)){const op=document.createElement('option');op.value=optionKey;op.textContent=`${newRecords[first].year}학년도 · ${newRecords[first].grade}학년`;$('gradeYear').append(op)}
+ $('gradeYear').value=optionKey;$('semester').value=String(newRecords[first].semester);
+ for(const record of Object.values(newRecords)){const key=`${record.year}-${record.grade}`;if(![...$('gradeYear').options].some(o=>o.value===key)){const op=document.createElement('option');op.value=key;op.textContent=`${record.year}학년도 · ${record.grade}학년`;$('gradeYear').append(op)}}
+ populateSchools(first);return `${Object.keys(newRecords).length}개 학교 자료, ${accepted}개 과목 등록 완료`;
+}
+$('district').addEventListener('change',()=>populateSchools());$('school').addEventListener('change',draw);$('gradeYear').addEventListener('change',()=>populateSchools());$('semester').addEventListener('change',()=>populateSchools());$('subject').addEventListener('change',distribution);$('totalStudents').addEventListener('input',update);
+$('reset').addEventListener('click',()=>{for(const e of $('scores').querySelectorAll('input'))e.value='';values={};update()});
+$('example').addEventListener('click',()=>{const s=current();if(!s)return;for(const [i,e] of [...$('scores').querySelectorAll('input')].entries()){const x=Math.min(100,Math.round(s.rows[i][1]+(i%3)*5+6));e.value=x;values[s.rows[i][0]]=String(x)}update()});
+$('sampleCSV').addEventListener('click',()=>{const r=[['지역','학교','연도','학년','학기','과목','평균','A','B','C','D','E','학생수'],['유성구','예시중학교',2026,2,1,'국어',80,40,25,15,10,10,350]];downloadCSV(r,'school_grade_import_template.csv')});
+$('importCSV').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const message=importData(await file.text());$('importStatus').textContent=message;$('importStatus').style.color='#14663c'}catch(err){$('importStatus').textContent='등록 실패: '+err.message;$('importStatus').style.color='#b03737'}finally{e.target.value=''}});
+async function initialize(){
+ populateSchools('samcheon');
+ $('importStatus').textContent='GitHub에 게시된 CSV 자료를 불러오는 중…';
+ try{
+   const url='./학교별_2026_2학년1학기_성취도_4개교.csv';
+   const response=await fetch(url,{cache:'no-cache'});
+   if(!response.ok)throw new Error(`HTTP ${response.status}`);
+   const message=importData(await response.text());
+   $('importStatus').textContent='공개 CSV 자동 반영 완료: '+message;
+   $('importStatus').style.color='#14663c';
+   const first=Object.entries(schoolRecords).find(([,r])=>r.name==='대전삼천중학교');
+   if(first){$('district').value=first[1].district;populateSchools(first[0]);}
+ }catch(err){
+   $('importStatus').textContent='공개 CSV 자동 불러오기 실패: '+err.message+' · 기본 2개 학교 자료를 표시합니다.';
+   $('importStatus').style.color='#a33b2c';
+ }
+}
+initialize();
 </script>
 </body></html>
+
